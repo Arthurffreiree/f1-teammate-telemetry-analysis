@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Se usar este código, cite-o como abaixo."
+title: "Padrões de pilotagem na Fórmula 1: comparação entre companheiros de equipe por telemetria pública"
+type: software
+authors:
+  - family-names: "Freire"
+    given-names: "Arthur Antonio Duarte"
+repository-code: "https://github.com/Arthurffreiree/f1-teammate-telemetry-analysis"
+license: MIT
+date-released: "2026-12-27"

@@ -8,6 +8,7 @@ dist/
 data/cache/
 data/raw/
 data/processed/
+data/sensitivity/
 data/features/
 logs/
 .env

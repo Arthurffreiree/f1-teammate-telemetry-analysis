@@ -105,6 +105,22 @@ python scripts/compare_teammates.py --season 2026
     etapa 5.1;
   - em pista molhada (São Paulo), não têm voltas lançadas.
 
+### Verificações de sensibilidade
+
+Depois da 7B, este comando refaz a comparação com outras categorias, com a referência por
+segmento (Q1, Q2 e Q3), com Random Forest e SVM e com intervalos mais conservadores. Ele
+lê `data/processed` e grava em `data/sensitivity`:
+
+```bash
+python scripts/run_review_sensitivity.py --season 2026
+```
+
+O caderno `notebooks/review_sensitivity.ipynb` mostra os resultados. O limiar do acelerador
+pleno (95%) entra na etapa 4.2 e na 5.3A. Para testar outro valor, copie `data/` para outra
+pasta, passe `--project-root PASTA` em todos os comandos e refaça da 4.2 à 7B, nesta ordem:
+4.2 com `--full-throttle 98`, 5.1, 5.2, 5.3A com `--full-throttle-threshold 98`, 5.3B, 5.4, 6,
+7A e 7B. A 5.2 não pode ser pulada, porque depende da 4.2.
+
 ## Dados
 
 A pasta `data/` é ignorada pelo Git e não é distribuída: os dados vêm do serviço de
@@ -125,6 +141,13 @@ data/processed/<etapa>/season=2026/...
 - Uma reexecução completa a partir de `data/raw` reproduziu byte a byte os 301 arquivos
   de dados (Parquets e o modelo da 7A), com os mesmos dados, código, parâmetros e
   versões do `requirements-lock.txt`.
+- `reproducibility/output_sha256_2026.json` traz os hashes desses 301 arquivos. Depois de
+  reexecutar, compare com `python scripts/check_output_hashes.py`. São só impressões
+  digitais: nenhum dado é redistribuído.
+- As duas execuções verificadas rodaram na mesma máquina (Windows 11, Ryzen 7 7800X3D,
+  8 núcleos, 32 GB, Python 3.12.10). O número de threads do scikit-learn não é fixado, e o
+  Parquet grava a versão do escritor, então a identidade byte a byte não é garantida em
+  outro ambiente.
 - A coleta não entra nessa reprodução, porque depende de credenciais e do serviço de
   dados.
 
@@ -135,6 +158,7 @@ data/processed/<etapa>/season=2026/...
 | `notebooks/full_pipeline_walkthrough.ipynb` | Roda a pipeline inteira numa cópia temporária de `data/raw`, passo a passo, com explicações, figuras e glossário |
 | `notebooks/pipeline_walkthrough_summary.ipynb` | Versão resumida, com exemplos de dados válidos e inválidos |
 | `notebooks/step_*.ipynb` | Validação de cada etapa, da 5.3A à 7B, com dados reais |
+| `notebooks/review_sensitivity.ipynb` | Verificações pedidas pela banca: tipo de curva, evolução da pista, outros classificadores e intervalos |
 | `notebooks/season_2026/` | Cobertura da temporada e teste do K-Means com todos os circuitos |
 | `notebooks/australia_2026/`, `monza_2026/`, `brasil_2026/` | Inspeções de eventos individuais |
 
@@ -179,4 +203,10 @@ src/f1_analysis/
 notebooks/
 pyproject.toml
 requirements-lock.txt
+reproducibility/    # hashes de referência dos arquivos processados
 ```
+
+## Licença e citação
+
+O código está sob a licença [MIT](LICENSE). Para citar, use o [CITATION.cff](CITATION.cff).
+A licença vale para o código, não para os dados da F1.
